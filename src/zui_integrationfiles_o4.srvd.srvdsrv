@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Definición de servicio para ZC_IntegrationFile'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_IntegrationFile'
+  }
+}
+define service ZUI_IntegrationFiles_O4 provider contracts odata_v4_ui {
+  expose ZC_INTEGRATIONFILE as IntegrationFile;
+}

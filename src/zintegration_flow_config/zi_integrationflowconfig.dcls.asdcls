@@ -1,0 +1,5 @@
+@MappingRole: true
+define role ZI_IntegrationFlowConfig {
+  grant select on ZI_IntegrationFlowConfig
+  where ( ) = ASPECT pfcg_auth ( 'S_TABU_NAM', ACTVT = '03', TABLE = 'ZI_INTEGRATIONFLOWCONFIG' );
+}

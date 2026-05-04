@@ -1,0 +1,85 @@
+managed implementation in class ZBP_R_INTEGRATION_FILE unique;
+strict ( 2 );
+with draft;
+extensible;
+
+define behavior for ZR_IntegrationFile alias IntegrationFile
+persistent table zaint_file
+extensible
+draft table zint_file_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+with additional save
+{
+  field ( readonly )
+  UUID,
+  CreatedBy,
+  CreatedAt,
+  LastChangedBy,
+  LastChangedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt;
+
+  field ( numbering : managed )
+  UUID;
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  determination DetInitialValues on save { create; }
+  determination DetBase64ToHexFileContent on modify { field FileContentBase64; }
+  validation ValIntegrationFlowExists on save { create; }
+
+  action Reprocess;
+
+  event bgPFFinished for side effects;
+
+  side effects
+  {
+    event bgPFFinished affects field IntegrationStatus,
+                               field IntegrationStatusMsg,
+                               field FileProcessStatusMsg,
+                               field FileProcessStartTime,
+                               field FileProcessEndTime,
+                               field FileProcessTime;
+  }
+
+  mapping for zaint_file corresponding extensible
+    {
+      UUID                 = uuid;
+      IntegrationFlow      = integration_flow;
+      IntegrationStatus    = integration_status;
+      IntegrationStatusMsg = integration_status_msg;
+      FileProcessStatusMsg = file_process_status_msg;
+      FileName             = file_name;
+      FileDate             = file_date;
+      FileFlow             = file_flow;
+      FileExtension        = file_extension;
+      SourceFolder         = source_folder;
+      CustomField1         = custom_field_1;
+      CustomField2         = custom_field_2;
+      Environment          = environment;
+      FileContentBase64    = file_content_base_64;
+      FileContent          = file_content;
+      FileProcessStartTime = file_process_start_time;
+      FileProcessEndTime   = file_process_end_time;
+      FileProcessTime      = file_process_time;
+      MimeType             = mime_type;
+      CreatedBy            = created_by;
+      CreatedAt            = created_at;
+      LastChangedBy        = last_changed_by;
+      LastChangedAt        = last_changed_at;
+      LocalLastChangedBy   = local_last_changed_by;
+      LocalLastChangedAt   = local_last_changed_at;
+      bgPFMonitor          = bgpf_monitor;
+    }
+
+}

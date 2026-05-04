@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Monitor Integration Files",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Monitor Integration Files"
+  },
+  "ui5AppDetails": {
+    "appId": "zintegrationfilesmonitor.zintegrationfilesmonitor"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_C00709B6FFBDE6E89C345F71C90703A2B0730635_TM",
+    "semanticObject": "zintegration_files_monitor",
+    "action": "manage",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_C00709B6FFBDE6E89C345F71C90703A2B0730635_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Monitor Integration Files",
+        "subtitle": "Socotec Developments"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'API Integración Ficheros'
+define service ZAPI_IntegrationFiles_O4 {
+  expose ZA_IntegrationFile as IntegrationFile;
+}

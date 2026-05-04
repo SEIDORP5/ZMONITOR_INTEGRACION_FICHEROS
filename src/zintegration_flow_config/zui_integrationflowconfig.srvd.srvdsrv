@@ -1,0 +1,5 @@
+@ObjectModel.leadingEntity.name: 'ZI_IntegrationFlowConf_S'
+define service ZUI_INTEGRATIONFLOWCONFIG {
+  expose ZI_INTEGRATIONFLOWCONF_S as Singleton;
+  expose ZI_INTEGRATIONFLOWCONFIG as IntegrationFlowConf;
+}

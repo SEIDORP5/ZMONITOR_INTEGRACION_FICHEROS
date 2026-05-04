@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_IntegrationFile'
+@MappingRole: true
+define role ZC_IntegrationFile {
+  grant select on ZC_IntegrationFile;
+//  where INHERITING CONDITIONS FROM ENTITY ZR_IntegrationFile REPLACING { ROOT WITH _ };
+}

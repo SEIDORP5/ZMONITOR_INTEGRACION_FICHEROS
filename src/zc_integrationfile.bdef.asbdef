@@ -1,0 +1,31 @@
+projection implementation in class ZBP_C_INTEGRATION_FILE unique;
+strict ( 2 );
+extensible;
+use draft;
+use side effects;
+
+define behavior for ZC_IntegrationFile alias IntegrationFile
+extensible
+use etag
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use action Reprocess;
+
+  use event bgPFFinished;
+
+  side effects
+  {
+    action Reprocess affects field bgPFStatus, field bgPFStatusCriticality;
+    event bgPFFinished affects field bgPFStatus, field bgPFStatusCriticality;
+  }
+
+}
